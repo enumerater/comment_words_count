@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评论区字数统计</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .comment-container {
+            margin: 20px 0;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        .word-count {
+            text-align: right;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="comment-container">
+        <textarea id="commentInput" placeholder="请输入您的评论..." oninput="updateWordCount()" onpaste="updateWordCount()" oncut="updateWordCount()"></textarea>
+        <div class="word-count">
+            <span id="currentCount">0</span>/<span id="maxCount">500</span> 字
+        </div>
+    </div>
+
+    <script>
+        const commentInput = document.getElementById('commentInput');
+        const currentCount = document.getElementById('currentCount');
+        const maxCount = document.getElementById('maxCount');
+        const maxLength = parseInt(maxCount.textContent);
+
+        // 更新字数统计
+        function updateWordCount() {
+            const text = commentInput.value;
+            const length = text.length;
+            
+            // 更新显示的字数
+            currentCount.textContent = length;
+            
+            // 根据字数变化调整样式
+            if (length > maxLength) {
+                currentCount.style.color = '#f44336';
+                commentInput.style.borderColor = '#f44336';
+            } else if (length > maxLength * 0.9) {
+                currentCount.style.color = '#ff9800';
+                commentInput.style.borderColor = '#ddd';
+            } else {
+                currentCount.style.color = '#666';
+                commentInput.style.borderColor = '#ddd';
+            }
+        }
+
+    </script>
+</body>
+</html>
